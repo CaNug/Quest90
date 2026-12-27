@@ -6,40 +6,81 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="90-Day Quest">
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121618" media="(prefers-color-scheme: dark)">
   <title>The 90-Day Quest</title>
   <style>
     :root {
       --bg: #FAFAFA;
+      --header-bg: rgba(250, 250, 250, 0.94);
+      --nav-bg: rgba(255, 255, 255, 0.96);
       --card: #FFFFFF;
       --card-soft: #F3F4F6;
+      --card-checked: #F9FAFB;
       --border: #E5E7EB;
       --text: #2C3539;
       --muted: #6B7280;
       --teal: #3B7A75;
       --teal-soft: rgba(59, 122, 117, 0.11);
+      --teal-border: rgba(59, 122, 117, 0.35);
       --lavender: #9B89B3;
+      --lavender-text: #6B5B82;
       --lavender-soft: rgba(155, 137, 179, 0.14);
+      --lavender-border: rgba(155, 137, 179, 0.45);
+      --track-bg: #EAECEF;
       --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121618;
+        --header-bg: rgba(18, 22, 24, 0.94);
+        --nav-bg: rgba(26, 32, 35, 0.96);
+        --card: #1B2226;
+        --card-soft: #232C31;
+        --card-checked: #161C1F;
+        --border: #2E393F;
+        --text: #ECF1F2;
+        --muted: #98A6AD;
+        --teal: #57A59F;
+        --teal-soft: rgba(87, 165, 159, 0.16);
+        --teal-border: rgba(87, 165, 159, 0.4);
+        --lavender: #B4A2CC;
+        --lavender-text: #CBBBE0;
+        --lavender-soft: rgba(180, 162, 204, 0.16);
+        --lavender-border: rgba(180, 162, 204, 0.45);
+        --track-bg: #2B353B;
+      }
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    body {
+    html, body {
+      height: 100%;
       margin: 0;
       padding: 0;
+      overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding-bottom: 92px;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
     }
 
     header {
-      position: sticky;
-      top: 0;
+      flex: 0 0 auto;
       z-index: 20;
-      background: rgba(250, 250, 250, 0.94);
+      background: var(--header-bg);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: max(12px, env(safe-area-inset-top)) 16px 12px;
       display: flex;
@@ -76,7 +117,11 @@
     }
 
     main {
-      padding: 16px;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 16px 28px;
+      width: 100%;
       max-width: 560px;
       margin: 0 auto;
     }
@@ -90,7 +135,7 @@
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 1px 2px rgba(44, 53, 57, 0.03);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     }
 
     .card-header {
@@ -114,11 +159,12 @@
       border-radius: 999px;
       background: var(--teal-soft);
       color: var(--teal);
+      white-space: nowrap;
     }
 
     .badge-lav {
       background: var(--lavender-soft);
-      color: #6B5B82;
+      color: var(--lavender-text);
     }
 
     .date-bar {
@@ -126,7 +172,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .date-bar button {
@@ -134,7 +180,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 6px 12px;
+      padding: 6px 11px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -143,12 +189,43 @@
     .date-label {
       font-size: 16px;
       font-weight: 700;
+      text-align: center;
+    }
+
+    .week-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .week-nav-bar button {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .week-nav-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
     }
 
     .progress-track {
       width: 100%;
       height: 8px;
-      background: #EAECEF;
+      background: var(--track-bg);
       border-radius: 999px;
       overflow: hidden;
       margin: 8px 0 4px;
@@ -193,8 +270,8 @@
 
     .check-item:last-child { margin-bottom: 0; }
     .check-item.checked {
-      background: #F9FAFB;
-      border-color: #E5E7EB;
+      background: var(--card-checked);
+      border-color: var(--border);
     }
 
     .checkbox {
@@ -298,13 +375,13 @@
     .day-pill .d-tag { font-size: 10px; margin-top: 3px; line-height: 1.15; }
     .day-pill.is-booked {
       background: var(--teal-soft);
-      border-color: rgba(59, 122, 117, 0.35);
+      border-color: var(--teal-border);
       color: var(--teal);
     }
     .day-pill.is-backup {
       background: var(--lavender-soft);
-      border-color: rgba(155, 137, 179, 0.45);
-      color: #6B5B82;
+      border-color: var(--lavender-border);
+      color: var(--lavender-text);
     }
     .day-pill.is-today {
       outline: 2px solid var(--teal);
@@ -396,18 +473,17 @@
     }
 
     nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      flex: 0 0 auto;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--nav-bg);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       padding: 10px 16px max(12px, env(safe-area-inset-bottom));
       gap: 8px;
+      width: 100%;
     }
 
     .nav-btn {
@@ -447,6 +523,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      color: var(--text);
     }
 
     summary::-webkit-details-marker { display: none; }
@@ -460,203 +537,262 @@
       left: 50%;
       transform: translateX(-50%);
       background: var(--text);
-      color: #FFFFFF;
+      color: var(--bg);
       font-weight: 600;
       font-size: 13px;
       padding: 8px 16px;
       border-radius: 999px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
-      z-index: 50;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      z-index: 60;
       display: none;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--teal-border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-emoji {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .modal-reward {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 12px;
+      background: var(--teal-soft);
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
   </style>
 </head>
 <body>
 
-<header>
-  <div>
-    <div class="brand-title">90-Day Quest</div>
-    <div class="brand-sub">Jan 1 – Mar 31, 2027</div>
-  </div>
-  <button class="icon-btn" onclick="exportData()">Backup</button>
-</header>
+<div class="app-shell">
+  <header>
+    <div>
+      <div class="brand-title">90-Day Quest</div>
+      <div class="brand-sub">Jan 1 – Mar 31, 2027</div>
+    </div>
+    <button class="icon-btn" onclick="exportData()">Backup</button>
+  </header>
+
+  <main>
+    <!-- VIEW 1: TODAY -->
+    <section id="tab-today" class="tab-view active">
+      <div class="card">
+        <div class="week-nav-bar">
+          <button onclick="shiftWeek(-1)">« Wk</button>
+          <div class="week-nav-label" id="weekLabel">Week 1 of 13</div>
+          <button onclick="shiftWeek(1)">Wk »</button>
+        </div>
+
+        <div class="date-bar">
+          <button onclick="shiftDay(-1)">‹ Prev</button>
+          <div class="date-label" id="dateLabel">Fri, Jan 1</div>
+          <button onclick="shiftDay(1)">Next ›</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+          <span id="weekRangeLabel" style="font-weight:500;">Jan 1 – Jan 7</span>
+          <span id="dayProgressText" style="color:var(--teal); font-weight:600;">0 / 4 done</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="dayProgressBar" style="width:0%"></div>
+        </div>
+
+        <div class="toggle-row" id="lightToggleRow">
+          <div>
+            <div style="font-size:13px; font-weight:700;">Light Day</div>
+            <div style="font-size:11px; color:var(--muted);">Low energy? Just do the basics today.</div>
+          </div>
+          <button class="icon-btn" id="lightToggleBtn" onclick="toggleLightDay()">Off</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" id="checklistTitle">Today</div>
+          <span class="badge" id="passBadge">Skip Days: 2 left</span>
+        </div>
+        <div id="dailyChecklist"></div>
+        <div class="btn-row">
+          <button class="btn" onclick="useSkipDay()">Use a Skip Day</button>
+        </div>
+      </div>
+
+      <div class="card" id="drinksCard">
+        <div class="card-header">
+          <div class="card-title">Drinks</div>
+          <span class="badge badge-lav" id="drinksBadge">No Drinks (Jan)</span>
+        </div>
+        <div id="drinksContent" style="font-size:13px; color:var(--muted);"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">This Week's Focus</div>
+          <span class="badge" id="focusWeekBadge">Wk 1</span>
+        </div>
+        <div id="weeklyFocusName" style="font-size:15px; font-weight:700; color:var(--teal);"></div>
+        <div id="weeklyFocusDesc" style="font-size:13px; color:var(--muted); margin-top:4px;"></div>
+      </div>
+
+      <div class="card" id="nextRewardCard">
+        <div class="card-header">
+          <div class="card-title">Next Reward</div>
+          <span class="badge badge-lav" id="nextRewardBadge">0 / 10 days</span>
+        </div>
+        <div id="nextRewardTitle" style="font-size:14px; font-weight:700; color:var(--text);"></div>
+        <div id="nextRewardSub" style="font-size:12px; color:var(--muted); margin-top:2px;"></div>
+        <div class="progress-track" style="margin-top:8px;">
+          <div class="progress-fill" id="nextRewardBar" style="width:0%; background:var(--lavender);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: THIS WEEK / PROGRESS -->
+    <section id="tab-week" class="tab-view">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">This Week</div>
+          <span class="badge" id="daysHitBadge">Days Hit: 0</span>
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">
+          <span style="color:var(--teal); font-weight:600;">Booked:</span> 2 OTF · 2 Pilates · 1 Lift &nbsp;|&nbsp;
+          <span style="color:var(--lavender-text); font-weight:600;">Backup:</span> Sun OTF or Rest
+        </div>
+        <div class="week-strip" id="weekStrip"></div>
+      </div>
+
+      <details open>
+        <summary>Weekly Schedule (Edit if Needed)</summary>
+        <div id="weeklySplitList"></div>
+        <div style="font-size:12px; color:var(--muted); margin-top:10px; padding:9px 11px; background:var(--card-soft); border-radius:10px;">
+          <strong>Quick Note:</strong> Wed &amp; Fri are home days—block a 20–30 min walk. If doing OTF on Tue, it’s 5:15 PM in Cupertino. If doing Pilates on Wed, it can be 8:00 AM or 5:00 PM.
+        </div>
+      </details>
+
+      <details>
+        <summary>Body Check &amp; Scans</summary>
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:var(--text);">Nov 9 Starting Numbers</div>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="stat-box"><div class="stat-val">30.3%</div><div class="stat-lbl">Body Fat</div></div>
+          <div class="stat-box"><div class="stat-val">29.9"</div><div class="stat-lbl">Waist</div></div>
+          <div class="stat-box"><div class="stat-val">106.7 lb</div><div class="stat-lbl">Lean Mass</div></div>
+          <div class="stat-box"><div class="stat-val">46.3 lb</div><div class="stat-lbl">Fat Mass</div></div>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; margin:10px 0 4px;">Waist &amp; Fit Check</div>
+        <div class="grid-2">
+          <label class="field">Date
+            <input type="date" id="bwDate">
+          </label>
+          <label class="field">Waist (in)
+            <input type="number" step="0.1" id="bwWaist" placeholder="29.9">
+          </label>
+        </div>
+        <label class="field">How clothes fit
+          <input type="text" id="bwPants" placeholder="e.g. Comfier at waist">
+        </label>
+        <button class="btn" onclick="saveBiweekly()">Save Check</button>
+        <div id="bwHistory" style="margin-top:10px; font-size:12px;"></div>
+
+        <div style="font-size:12px; font-weight:700; margin:14px 0 4px;">End-of-Quest Scan (Wk 12–13)</div>
+        <div class="grid-2">
+          <label class="field">Body Fat %
+            <input type="number" step="0.1" id="scanBf" placeholder="28.0">
+          </label>
+          <label class="field">Waist (in)
+            <input type="number" step="0.1" id="scanWaist" placeholder="29.0">
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">Lean Mass (lb)
+            <input type="number" step="0.1" id="scanLean" placeholder="107.5">
+          </label>
+          <label class="field">Fat Mass (lb)
+            <input type="number" step="0.1" id="scanFat" placeholder="42.8">
+          </label>
+        </div>
+        <button class="btn btn-teal" onclick="saveFollowupScan()">Save Scan</button>
+        <div id="scanDelta" style="margin-top:10px; font-size:13px;"></div>
+      </details>
+
+      <details>
+        <summary>Rewards</summary>
+        <div id="rewardsList"></div>
+        <button class="btn btn-lav" onclick="copyCheckinSummary()" style="margin-top:10px;">Copy Check-In Summary</button>
+      </details>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('today', this)"><span class="ico">✓</span>Today</button>
+    <button class="nav-btn" onclick="switchTab('week', this)"><span class="ico">▦</span>This Week</button>
+  </nav>
+</div>
 
 <div class="toast" id="toast">Saved!</div>
 
-<main>
-  <!-- VIEW 1: TODAY -->
-  <section id="tab-today" class="tab-view active">
-    <div class="card">
-      <div class="date-bar">
-        <button onclick="shiftDay(-1)">‹ Prev</button>
-        <div class="date-label" id="dateLabel">Fri, Jan 1</div>
-        <button onclick="shiftDay(1)">Next ›</button>
-      </div>
-      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
-        <span id="weekLabel" style="font-weight:600; color:var(--text);">Week 1 of 13</span>
-        <span id="dayProgressText" style="color:var(--teal); font-weight:600;">0 / 4 done</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="dayProgressBar" style="width:0%"></div>
-      </div>
-
-      <div class="toggle-row" id="lightToggleRow">
-        <div>
-          <div style="font-size:13px; font-weight:700;">Light Day</div>
-          <div style="font-size:11px; color:var(--muted);">Low energy? Just do the basics today.</div>
-        </div>
-        <button class="icon-btn" id="lightToggleBtn" onclick="toggleLightDay()">Off</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title" id="checklistTitle">Today</div>
-        <span class="badge" id="passBadge">Skip Days: 2 left</span>
-      </div>
-      <div id="dailyChecklist"></div>
-      <div class="btn-row">
-        <button class="btn" onclick="useSkipDay()">Use a Skip Day</button>
-      </div>
-    </div>
-
-    <div class="card" id="drinksCard">
-      <div class="card-header">
-        <div class="card-title">Drinks</div>
-        <span class="badge badge-lav" id="drinksBadge">No Drinks (Jan)</span>
-      </div>
-      <div id="drinksContent" style="font-size:13px; color:var(--muted);"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">This Week's Focus</div>
-        <span class="badge" id="focusWeekBadge">Wk 1</span>
-      </div>
-      <div id="weeklyFocusName" style="font-size:15px; font-weight:700; color:var(--teal);"></div>
-      <div id="weeklyFocusDesc" style="font-size:13px; color:var(--muted); margin-top:4px;"></div>
-    </div>
-  </section>
-
-  <!-- VIEW 2: THIS WEEK / PROGRESS -->
-  <section id="tab-week" class="tab-view">
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">This Week</div>
-        <span class="badge" id="daysHitBadge">Days Hit: 0</span>
-      </div>
-      <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">
-        <span style="color:var(--teal); font-weight:600;">Booked:</span> 2 OTF · 2 Pilates · 1 Lift &nbsp;|&nbsp;
-        <span style="color:#6B5B82; font-weight:600;">Backup:</span> Sun OTF or Rest
-      </div>
-      <div class="week-strip" id="weekStrip"></div>
-    </div>
-
-    <details open>
-      <summary>Weekly Schedule (Edit if Needed)</summary>
-      <div id="weeklySplitList"></div>
-      <div style="font-size:12px; color:var(--muted); margin-top:10px; padding:9px 11px; background:var(--card-soft); border-radius:10px;">
-        <strong>Quick Note:</strong> Wed & Fri are home days—block a 20–30 min walk. Tuesday is Rest & Steps (keep Tue 5:15 PM Cupertino OTF only as a rare backup).
-      </div>
-    </details>
-
-    <details>
-      <summary>Heavy Lift Log</summary>
-      <label class="field">Workout
-        <select id="liftPreset" onchange="saveLiftPreset()">
-          <option value="A">Workout A — Lower (Squat, Lunge, RDL, Hip Thrust)</option>
-          <option value="B">Workout B — Push/Pull (Chest Press, Row, Fly)</option>
-          <option value="C">Workout C — Shoulders & Arms</option>
-        </select>
-      </label>
-      <div class="grid-2">
-        <label class="field">Main Lift
-          <input type="text" id="liftExercise" placeholder="e.g. Front Squat">
-        </label>
-        <label class="field">Weight (lbs)
-          <input type="number" id="liftWeight" placeholder="25">
-        </label>
-      </div>
-      <div class="grid-2">
-        <label class="field">Sets × Reps
-          <input type="text" id="liftReps" placeholder="3 × 10">
-        </label>
-        <label class="field">Date
-          <input type="date" id="liftDate">
-        </label>
-      </div>
-      <button class="btn btn-teal" onclick="logLift()">Save Lift</button>
-      <div id="liftHistory" style="margin-top:12px; font-size:12px;"></div>
-    </details>
-
-    <details>
-      <summary>Body Check & Scans</summary>
-      <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:var(--text);">Nov 9 Starting Numbers</div>
-      <div class="grid-2" style="margin-bottom:12px;">
-        <div class="stat-box"><div class="stat-val">30.3%</div><div class="stat-lbl">Body Fat</div></div>
-        <div class="stat-box"><div class="stat-val">29.9"</div><div class="stat-lbl">Waist</div></div>
-        <div class="stat-box"><div class="stat-val">106.7 lb</div><div class="stat-lbl">Lean Mass</div></div>
-        <div class="stat-box"><div class="stat-val">46.3 lb</div><div class="stat-lbl">Fat Mass</div></div>
-      </div>
-
-      <div style="font-size:12px; font-weight:700; margin:10px 0 4px;">Waist & Fit Check</div>
-      <div class="grid-2">
-        <label class="field">Date
-          <input type="date" id="bwDate">
-        </label>
-        <label class="field">Waist (in)
-          <input type="number" step="0.1" id="bwWaist" placeholder="29.9">
-        </label>
-      </div>
-      <label class="field">How clothes fit
-        <input type="text" id="bwPants" placeholder="e.g. Comfier at waist">
-      </label>
-      <button class="btn" onclick="saveBiweekly()">Save Check</button>
-      <div id="bwHistory" style="margin-top:10px; font-size:12px;"></div>
-
-      <div style="font-size:12px; font-weight:700; margin:14px 0 4px;">End-of-Quest Scan (Wk 12–13)</div>
-      <div class="grid-2">
-        <label class="field">Body Fat %
-          <input type="number" step="0.1" id="scanBf" placeholder="28.0">
-        </label>
-        <label class="field">Waist (in)
-          <input type="number" step="0.1" id="scanWaist" placeholder="29.0">
-        </label>
-      </div>
-      <div class="grid-2">
-        <label class="field">Lean Mass (lb)
-          <input type="number" step="0.1" id="scanLean" placeholder="107.5">
-        </label>
-        <label class="field">Fat Mass (lb)
-          <input type="number" step="0.1" id="scanFat" placeholder="42.8">
-        </label>
-      </div>
-      <button class="btn btn-teal" onclick="saveFollowupScan()">Save Scan</button>
-      <div id="scanDelta" style="margin-top:10px; font-size:13px;"></div>
-    </details>
-
-    <details>
-      <summary>Rewards</summary>
-      <div id="rewardsList"></div>
-      <button class="btn btn-lav" onclick="copyCheckinSummary()" style="margin-top:10px;">Copy Check-In Summary</button>
-    </details>
-  </section>
-</main>
-
-<nav class="bottom-nav">
-  <button class="nav-btn active" onclick="switchTab('today', this)"><span class="ico">✓</span>Today</button>
-  <button class="nav-btn" onclick="switchTab('week', this)"><span class="ico">▦</span>This Week</button>
-</nav>
+<div class="modal-overlay" id="rewardModal">
+  <div class="modal-card">
+    <div class="modal-emoji">🎉</div>
+    <div class="modal-title">Reward Unlocked!</div>
+    <div class="modal-reward" id="rewardModalTitle">New Pilates Socks</div>
+    <div class="modal-sub" id="rewardModalSub">You hit your goal for this milestone.</div>
+    <button class="btn btn-teal" onclick="closeRewardModal()">Claim It</button>
+  </div>
+</div>
 
 <script>
   const START_DATE = new Date('2027-01-01T00:00:00');
+  const END_DATE = new Date('2027-03-31T00:00:00');
   const STORAGE_KEY = 'quest90_v3_clean';
 
   const WEEKLY_FOCUS = [
     { wk: 1, title: 'Dry Jan Reset', desc: 'Sparkling water or tea after Arizona. No sugary mocktails.' },
     { wk: 2, title: 'Steady Lift Tempo', desc: 'Take 2 seconds on the way down during Thursday’s lift.' },
-    { wk: 3, title: 'Easy Work Lunches', desc: 'Stick to grab-and-go lunches on office days.' },
-    { wk: 4, title: 'San Anselmo Weekend', desc: 'Swap studio classes for casual walks and tea.' },
+    { wk: 3, title: 'San Anselmo Weekend', desc: 'Swap studio classes for trail runs, casual walks, and tea.' },
+    { wk: 4, title: 'Easy Work Lunches', desc: 'Stick to grab-and-go lunches on office days.' },
     { wk: 5, title: 'Protein Breakfasts', desc: 'Start office mornings with eggs or high-protein oatmeal.' },
     { wk: 6, title: 'Nudge Your Lift', desc: 'Add 1–2 reps or a tiny bit more weight on Thursday.' },
     { wk: 7, title: 'Walk Somewhere New', desc: 'Try a different neighborhood loop or trail this week.' },
@@ -670,9 +806,9 @@
 
   const DEFAULT_SCHEDULE = [
     { day: 'Mon', type: 'Pilates 1.5', slot: '7:30 AM (B St.)', kind: 'booked' },
-    { day: 'Tue', type: 'Rest & Steps', slot: 'Office day', kind: 'backup' },
-    { day: 'Wed', type: 'OTF + Walk', slot: '7:30 AM + WFH walk', kind: 'booked' },
-    { day: 'Thu', type: 'Heavy Lift', slot: '6:45 AM', kind: 'booked' },
+    { day: 'Tue', type: 'Rest & Steps', slot: 'Office day (OTF 5:15 PM Cupertino backup)', kind: 'backup' },
+    { day: 'Wed', type: 'OTF + Walk', slot: '7:30 AM + WFH walk (or Pilates 8 AM / 5 PM)', kind: 'booked' },
+    { day: 'Thu', type: 'Heavy Lift', slot: '6:45 AM (Strength app)', kind: 'booked' },
     { day: 'Fri', type: 'OTF + Walk', slot: '7:30 AM w/ friends', kind: 'booked' },
     { day: 'Sat', type: 'Pilates', slot: '8:30 AM (B St.)', kind: 'booked' },
     { day: 'Sun', type: 'Rest / OTF', slot: 'Backup 8:15 AM', kind: 'backup' }
@@ -685,11 +821,12 @@
   ];
 
   const DEFAULT_REWARDS = [
-    { id: 'r1', title: 'Pilates Grip Socks', meta: '2-week win', unlocked: false },
-    { id: 'r2', title: 'Cushioned OTF Socks', meta: '4-week win', unlocked: false },
-    { id: 'r3', title: 'Restorative Yoga Class', meta: 'End of January', unlocked: false },
-    { id: 'r4', title: 'New Walking Pad', meta: 'Day 60 (Feb 28)', unlocked: false },
-    { id: 'r5', title: 'Family Hiking Weekend', meta: 'Day 90 (Mar 31)', unlocked: false }
+    { id: 'r1', title: 'New Pilates Socks', meta: 'Week 2 win (10 Days Hit)', targetDays: 10, unlocked: false, celebrated: false },
+    { id: 'r2', title: 'Book Restorative Yoga', meta: 'Week 4 win (22 Days Hit)', targetDays: 22, unlocked: false, celebrated: false },
+    { id: 'r3', title: 'New Pilates Socks', meta: 'Week 6 win (34 Days Hit)', targetDays: 34, unlocked: false, celebrated: false },
+    { id: 'r4', title: 'Book Restorative Yoga', meta: 'Week 8 win (46 Days Hit)', targetDays: 46, unlocked: false, celebrated: false },
+    { id: 'r5', title: 'Book Monthly Facial for 3 Months', meta: 'Day 60 Big Reward (51 Days Hit)', targetDays: 51, unlocked: false, celebrated: false },
+    { id: 'r6', title: 'Family Hiking Weekend', meta: 'Day 90 Grand Prize (76 Days Hit)', targetDays: 76, unlocked: false, celebrated: false }
   ];
 
   let state = loadState();
@@ -697,9 +834,7 @@
 
   function getInitialDateStr() {
     const today = new Date();
-    const jan1 = new Date('2027-01-01T00:00:00');
-    const mar31 = new Date('2027-03-31T00:00:00');
-    if (today >= jan1 && today <= mar31) return toDateStr(today);
+    if (today >= START_DATE && today <= END_DATE) return toDateStr(today);
     return '2027-01-01';
   }
 
@@ -708,21 +843,27 @@
   }
 
   function loadState() {
+    let loaded = null;
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) loaded = JSON.parse(raw);
     } catch (e) {}
-    return {
-      days: {},
-      skipsUsed: { '2027-01': 0, '2027-02': 0, '2027-03': 0 },
-      wineSkippedWeeks: {},
-      schedule: DEFAULT_SCHEDULE,
-      liftPreset: 'A',
-      lifts: [],
-      followupScan: null,
-      biweekly: [],
-      rewards: DEFAULT_REWARDS
-    };
+    if (!loaded) {
+      return {
+        days: {},
+        skipsUsed: { '2027-01': 0, '2027-02': 0, '2027-03': 0 },
+        wineSkippedWeeks: {},
+        schedule: DEFAULT_SCHEDULE,
+        followupScan: null,
+        biweekly: [],
+        rewards: DEFAULT_REWARDS
+      };
+    }
+    // Migrate old rewards list to updated reward tiers while preserving unlocked state where applicable
+    if (!loaded.rewards || !loaded.rewards.some(r => r.targetDays)) {
+      loaded.rewards = DEFAULT_REWARDS;
+    }
+    return loaded;
   }
 
   function saveState() {
@@ -736,11 +877,44 @@
     setTimeout(() => { t.style.display = 'none'; }, 1800);
   }
 
+  function getDaysHitCount() {
+    return Object.values(state.days).filter(d => Object.values(d.checks || {}).filter(Boolean).length >= 2 || d.skip).length;
+  }
+
+  function checkAndCelebrateRewards() {
+    const daysHit = getDaysHitCount();
+    let newlyUnlocked = null;
+    state.rewards.forEach(r => {
+      if (daysHit >= r.targetDays && !r.unlocked) {
+        r.unlocked = true;
+        if (!r.celebrated && !newlyUnlocked) {
+          r.celebrated = true;
+          newlyUnlocked = r;
+        }
+      }
+    });
+    if (newlyUnlocked) {
+      saveState();
+      openRewardModal(newlyUnlocked);
+    }
+  }
+
+  function openRewardModal(reward) {
+    document.getElementById('rewardModalTitle').textContent = reward.title;
+    document.getElementById('rewardModalSub').textContent = `You hit ${reward.meta} — time to celebrate!`;
+    document.getElementById('rewardModal').classList.add('open');
+  }
+
+  function closeRewardModal() {
+    document.getElementById('rewardModal').classList.remove('open');
+  }
+
   function switchTab(name, btn) {
     document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
     document.getElementById('tab-' + name).classList.add('active');
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+    document.querySelector('main').scrollTop = 0;
     if (name === 'week') renderWeekTab();
   }
 
@@ -748,6 +922,16 @@
     const d = new Date(dateStr + 'T00:00:00');
     const diff = Math.floor((d - START_DATE) / (1000 * 60 * 60 * 24));
     return Math.max(1, Math.min(13, Math.floor(diff / 7) + 1));
+  }
+
+  function getWeekRangeText(wk) {
+    const s = new Date(START_DATE);
+    s.setDate(s.getDate() + (wk - 1) * 7);
+    const e = new Date(s);
+    e.setDate(e.getDate() + 6);
+    if (e > END_DATE) e.setTime(END_DATE.getTime());
+    const fmt = { month: 'short', day: 'numeric' };
+    return `${s.toLocaleDateString('en-US', fmt)} – ${e.toLocaleDateString('en-US', fmt)}`;
   }
 
   function getDaySchedule(dateStr) {
@@ -780,7 +964,17 @@
   function shiftDay(delta) {
     const d = new Date(currentDateStr + 'T00:00:00');
     d.setDate(d.getDate() + delta);
+    if (d < START_DATE || d > END_DATE) return;
     currentDateStr = toDateStr(d);
+    renderToday();
+  }
+
+  function shiftWeek(delta) {
+    const d = new Date(currentDateStr + 'T00:00:00');
+    d.setDate(d.getDate() + delta * 7);
+    if (d < START_DATE) currentDateStr = toDateStr(START_DATE);
+    else if (d > END_DATE) currentDateStr = toDateStr(END_DATE);
+    else currentDateStr = toDateStr(d);
     renderToday();
   }
 
@@ -796,6 +990,7 @@
     day.checks[id] = !day.checks[id];
     saveState();
     renderToday();
+    checkAndCelebrateRewards();
   }
 
   function useSkipDay() {
@@ -809,6 +1004,7 @@
     ensureDay(currentDateStr).skip = true;
     saveState();
     renderToday();
+    checkAndCelebrateRewards();
     showToast('Skip Day used');
   }
 
@@ -825,6 +1021,7 @@
     const wk = getWeekNum(currentDateStr);
     const focus = WEEKLY_FOCUS[wk - 1];
     document.getElementById('weekLabel').textContent = `Week ${wk} of 13`;
+    document.getElementById('weekRangeLabel').textContent = getWeekRangeText(wk);
     document.getElementById('focusWeekBadge').textContent = `Wk ${wk}`;
     document.getElementById('weeklyFocusName').textContent = focus.title;
     document.getElementById('weeklyFocusDesc').textContent = focus.desc;
@@ -871,10 +1068,26 @@
         </button>
       `;
     }
+
+    // Mainline Next Reward preview card
+    const daysHit = getDaysHitCount();
+    const nextR = state.rewards.find(r => !r.unlocked) || state.rewards[state.rewards.length - 1];
+    if (nextR.unlocked) {
+      document.getElementById('nextRewardBadge').textContent = 'All Unlocked!';
+      document.getElementById('nextRewardTitle').textContent = nextR.title;
+      document.getElementById('nextRewardSub').textContent = 'Every milestone reward reached—enjoy the trip!';
+      document.getElementById('nextRewardBar').style.width = '100%';
+    } else {
+      const pct = Math.min(100, Math.round((daysHit / nextR.targetDays) * 100));
+      document.getElementById('nextRewardBadge').textContent = `${daysHit} / ${nextR.targetDays} days`;
+      document.getElementById('nextRewardTitle').textContent = nextR.title;
+      document.getElementById('nextRewardSub').textContent = nextR.meta;
+      document.getElementById('nextRewardBar').style.width = `${pct}%`;
+    }
   }
 
   function renderWeekTab() {
-    const daysHit = Object.values(state.days).filter(d => Object.values(d.checks || {}).filter(Boolean).length >= 2 || d.skip).length;
+    const daysHit = getDaysHitCount();
     document.getElementById('daysHitBadge').textContent = `Days Hit: ${daysHit}`;
 
     const strip = document.getElementById('weekStrip');
@@ -886,7 +1099,6 @@
       </div>
     `).join('');
 
-    const types = ['Pilates 1.5', 'Pilates', 'OTF + Walk', 'OTF', 'Heavy Lift', 'Rest & Steps', 'Rest / OTF'];
     document.getElementById('weeklySplitList').innerHTML = state.schedule.map((s, idx) => `
       <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--border); gap:6px;">
         <strong style="font-size:13px; width:34px;">${s.day}</strong>
@@ -897,16 +1109,6 @@
         </div>
       </div>
     `).join('');
-
-    document.getElementById('liftPreset').value = state.liftPreset || 'A';
-    if (!document.getElementById('liftDate').value) document.getElementById('liftDate').value = currentDateStr;
-    const hist = document.getElementById('liftHistory');
-    hist.innerHTML = state.lifts.length ? state.lifts.slice().reverse().slice(0, 6).map(l => `
-      <div style="padding:8px 10px; background:var(--card-soft); border-radius:10px; margin-bottom:6px; display:flex; justify-content:space-between;">
-        <div><strong>${l.exercise}</strong> <span style="color:var(--muted);">(${l.date})</span></div>
-        <div style="color:var(--teal); font-weight:600;">${l.weight} lb · ${l.reps}</div>
-      </div>
-    `).join('') : '<div style="color:var(--muted);">No lifts logged yet.</div>';
 
     if (!document.getElementById('bwDate').value) document.getElementById('bwDate').value = currentDateStr;
     document.getElementById('bwHistory').innerHTML = state.biweekly.length ? state.biweekly.slice().reverse().map(b => `
@@ -947,24 +1149,6 @@
     renderToday();
   }
 
-  function saveLiftPreset() {
-    state.liftPreset = document.getElementById('liftPreset').value;
-    saveState();
-  }
-
-  function logLift() {
-    const exercise = document.getElementById('liftExercise').value.trim();
-    const weight = document.getElementById('liftWeight').value;
-    const reps = document.getElementById('liftReps').value.trim();
-    const date = document.getElementById('liftDate').value || currentDateStr;
-    if (!exercise || !weight) return showToast('Add exercise & weight');
-    state.lifts.push({ preset: state.liftPreset, exercise, weight, reps: reps || '3×10', date });
-    saveState();
-    document.getElementById('liftExercise').value = '';
-    renderWeekTab();
-    showToast('Lift saved!');
-  }
-
   function saveBiweekly() {
     const date = document.getElementById('bwDate').value || currentDateStr;
     const waist = document.getElementById('bwWaist').value;
@@ -991,14 +1175,20 @@
 
   function toggleReward(i) {
     state.rewards[i].unlocked = !state.rewards[i].unlocked;
+    if (state.rewards[i].unlocked) {
+      state.rewards[i].celebrated = true;
+      openRewardModal(state.rewards[i]);
+    }
     saveState();
     renderWeekTab();
+    renderToday();
   }
 
   function copyCheckinSummary() {
-    const daysHit = Object.values(state.days).filter(d => Object.values(d.checks || {}).filter(Boolean).length >= 2 || d.skip).length;
+    const daysHit = getDaysHitCount();
     const lastBw = state.biweekly.length ? state.biweekly[state.biweekly.length - 1] : null;
-    const summary = `90-Day Quest Check-In (${currentDateStr})\n- Days Hit: ${daysHit}\n- Lifts Logged: ${state.lifts.length}\n- Latest Waist: ${lastBw ? lastBw.waist + '"' : 'Not yet'}`;
+    const unlockedCount = state.rewards.filter(r => r.unlocked).length;
+    const summary = `90-Day Quest Check-In (${currentDateStr})\n- Days Hit: ${daysHit}\n- Rewards Unlocked: ${unlockedCount} / ${state.rewards.length}\n- Latest Waist: ${lastBw ? lastBw.waist + '"' : 'Not yet'}`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(summary).then(() => showToast('Copied!'));
     } else {
