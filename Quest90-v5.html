@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="90-Day Quest">
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121618" media="(prefers-color-scheme: dark)">
+  <title>The 90-Day Quest</title>
+  <style>
+    :root {
+      --bg: #FAFAFA;
+      --header-bg: rgba(250, 250, 250, 0.94);
+      --nav-bg: rgba(255, 255, 255, 0.96);
+      --card: #FFFFFF;
+      --card-soft: #F3F4F6;
+      --card-checked: #F9FAFB;
+      --border: #E5E7EB;
+      --text: #2C3539;
+      --muted: #6B7280;
+      --teal: #3B7A75;
+      --teal-soft: rgba(59, 122, 117, 0.11);
+      --teal-border: rgba(59, 122, 117, 0.35);
+      --lavender: #9B89B3;
+      --lavender-text: #6B5B82;
+      --lavender-soft: rgba(155, 137, 179, 0.14);
+      --lavender-border: rgba(155, 137, 179, 0.45);
+      --track-bg: #EAECEF;
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121618;
+        --header-bg: rgba(18, 22, 24, 0.94);
+        --nav-bg: rgba(26, 32, 35, 0.96);
+        --card: #1B2226;
+        --card-soft: #232C31;
+        --card-checked: #161C1F;
+        --border: #2E393F;
+        --text: #ECF1F2;
+        --muted: #98A6AD;
+        --teal: #57A59F;
+        --teal-soft: rgba(87, 165, 159, 0.16);
+        --teal-border: rgba(87, 165, 159, 0.4);
+        --lavender: #B4A2CC;
+        --lavender-text: #CBBBE0;
+        --lavender-soft: rgba(180, 162, 204, 0.16);
+        --lavender-border: rgba(180, 162, 204, 0.45);
+        --track-bg: #2B353B;
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    header {
+      flex: 0 0 auto;
+      z-index: 20;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    main {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 16px 28px;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .focus-banner {
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .focus-banner-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .focus-banner-desc {
+      font-size: 12px;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .badge-lav {
+      background: var(--lavender-soft);
+      color: var(--lavender-text);
+    }
+
+    .date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .date-bar button {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .date-label {
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .week-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .week-nav-bar button {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .week-nav-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--track-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: var(--card);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .check-item:last-child { margin-bottom: 0; }
+    .check-item.checked {
+      background: var(--card-checked);
+      border-color: var(--border);
+    }
+
+    .checkbox {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 999px;
+      border: 2px solid var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+
+    .checkbox.lav {
+      border-color: var(--lavender);
+    }
+
+    .check-item.checked .checkbox {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .check-item.checked .checkbox.lav {
+      background: var(--lavender);
+      border-color: var(--lavender);
+    }
+
+    .check-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .check-item.checked .check-label {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    .btn-lav {
+      background: var(--lavender);
+      color: #FFFFFF;
+      border-color: var(--lavender);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-row .btn { margin-top: 0; }
+
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .day-pill {
+      text-align: center;
+      padding: 8px 2px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .day-pill .d-name { font-weight: 700; color: var(--text); font-size: 11px; }
+    .day-pill .d-tag { font-size: 10px; margin-top: 3px; line-height: 1.15; font-weight: 600; }
+    .day-pill .d-walk { font-size: 9px; margin-top: 2px; color: var(--lavender-text); }
+    .day-pill.is-workout {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
+    .day-pill.is-rest {
+      background: var(--card-soft);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+    .day-pill.is-today {
+      outline: 2px solid var(--teal);
+      outline-offset: 1px;
+    }
+
+    input[type="text"], input[type="number"], input[type="date"], select {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-top: 4px;
+    }
+
+    label.field {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .sched-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sched-row:last-child { border-bottom: none; }
+
+    .sched-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .pill.selected {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .pill.walk-selected {
+      background: var(--lavender);
+      border-color: var(--lavender);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .reward-tier {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .reward-tier.unlocked {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    nav.bottom-nav {
+      flex: 0 0 auto;
+      z-index: 30;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 12px;
+    }
+
+    .nav-btn .ico { font-size: 17px; }
+    .nav-btn.active {
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    summary {
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '＋'; color: var(--muted); font-weight: 600; }
+    details[open] summary::after { content: '－'; }
+    details[open] summary { margin-bottom: 12px; }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      z-index: 60;
+      display: none;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--teal-border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-emoji {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .modal-reward {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 12px;
+      background: var(--teal-soft);
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header>
+    <div>
+      <div class="brand-title">90-Day Quest</div>
+      <div class="brand-sub">Jan 1 – Mar 31, 2027</div>
+    </div>
+    <button class="icon-btn" onclick="exportData()">Backup</button>
+  </header>
+
+  <main>
+    <!-- VIEW 1: TODAY -->
+    <section id="tab-today" class="tab-view active">
+      <div class="focus-banner">
+        <div class="focus-banner-top">
+          <span id="focusWeekBadge">Wk 1</span>
+          <span>·</span>
+          <span id="weeklyFocusName">Dry Jan Reset</span>
+        </div>
+        <div class="focus-banner-desc" id="weeklyFocusDesc"></div>
+      </div>
+
+      <div class="card">
+        <div class="date-bar">
+          <button onclick="shiftDay(-1)">‹ Prev</button>
+          <div class="date-label" id="dateLabel">Fri, Jan 1</div>
+          <button onclick="shiftDay(1)">Next ›</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+          <span id="weekRangeLabel" style="font-weight:500;">Jan 1 – Jan 7</span>
+          <span id="dayProgressText" style="color:var(--teal); font-weight:600;">0 / 4 done</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="dayProgressBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" id="checklistTitle">Today</div>
+          <span class="badge" id="passBadge">Skip Days: 2 left</span>
+        </div>
+        <div id="dailyChecklist"></div>
+        <div class="btn-row">
+          <button class="btn" id="skipDayBtn" onclick="useSkipDay()">Use Skip Day</button>
+        </div>
+      </div>
+
+      <div class="card" id="drinksCard">
+        <div class="card-header">
+          <div class="card-title">Drinks</div>
+          <span class="badge badge-lav" id="drinksBadge">Dry January</span>
+        </div>
+        <div id="drinksContent" style="font-size:13px; color:var(--muted);"></div>
+      </div>
+
+      <div class="card" id="nextRewardCard">
+        <div class="card-header">
+          <div class="card-title">Next Reward</div>
+          <span class="badge badge-lav" id="nextRewardBadge">0 / 10 days</span>
+        </div>
+        <div id="nextRewardTitle" style="font-size:14px; font-weight:700; color:var(--text);"></div>
+        <div id="nextRewardSub" style="font-size:12px; color:var(--muted); margin-top:2px;"></div>
+        <div class="progress-track" style="margin-top:8px;">
+          <div class="progress-fill" id="nextRewardBar" style="width:0%; background:var(--lavender);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: THIS WEEK / PLANNER -->
+    <section id="tab-week" class="tab-view">
+      <div class="card">
+        <div class="week-nav-bar">
+          <button onclick="shiftWeekView(-1)">« Wk</button>
+          <div class="week-nav-label" id="weekViewLabel">Week 1 · Jan 1 – Jan 7</div>
+          <button onclick="shiftWeekView(1)">Wk »</button>
+        </div>
+
+        <div class="card-header">
+          <div class="card-title">Weekly Plan</div>
+          <span class="badge" id="daysHitBadge">Days Hit: 0</span>
+        </div>
+        <div class="week-strip" id="weekStrip"></div>
+      </div>
+
+      <details open>
+        <summary>Edit Schedule for This Week</summary>
+        <div id="weeklySplitList"></div>
+        <div style="font-size:12px; color:var(--muted); margin-top:10px; padding:9px 11px; background:var(--card-soft); border-radius:10px;">
+          Changes save to the week you're viewing and update <strong>Today</strong> automatically.
+        </div>
+      </details>
+
+      <details>
+        <summary>Body Check &amp; Scans</summary>
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:var(--text);">Nov 9 Starting Numbers</div>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="stat-box"><div class="stat-val">30.3%</div><div class="stat-lbl">Body Fat</div></div>
+          <div class="stat-box"><div class="stat-val">29.9"</div><div class="stat-lbl">Waist</div></div>
+          <div class="stat-box"><div class="stat-val">106.7 lb</div><div class="stat-lbl">Lean Mass</div></div>
+          <div class="stat-box"><div class="stat-val">46.3 lb</div><div class="stat-lbl">Fat Mass</div></div>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; margin:10px 0 4px;">Waist &amp; Fit Check</div>
+        <div class="grid-2">
+          <label class="field">Date
+            <input type="date" id="bwDate">
+          </label>
+          <label class="field">Waist (in)
+            <input type="number" step="0.1" id="bwWaist" placeholder="29.9">
+          </label>
+        </div>
+        <label class="field">How clothes fit
+          <input type="text" id="bwPants" placeholder="e.g. Comfier at waist">
+        </label>
+        <button class="btn" onclick="saveBiweekly()">Save Check</button>
+        <div id="bwHistory" style="margin-top:10px; font-size:12px;"></div>
+
+        <div style="font-size:12px; font-weight:700; margin:14px 0 4px;">End-of-Quest Scan (Wk 12–13)</div>
+        <div class="grid-2">
+          <label class="field">Body Fat %
+            <input type="number" step="0.1" id="scanBf" placeholder="28.0">
+          </label>
+          <label class="field">Waist (in)
+            <input type="number" step="0.1" id="scanWaist" placeholder="29.0">
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">Lean Mass (lb)
+            <input type="number" step="0.1" id="scanLean" placeholder="107.5">
+          </label>
+          <label class="field">Fat Mass (lb)
+            <input type="number" step="0.1" id="scanFat" placeholder="42.8">
+          </label>
+        </div>
+        <button class="btn btn-teal" onclick="saveFollowupScan()">Save Scan</button>
+        <div id="scanDelta" style="margin-top:10px; font-size:13px;"></div>
+      </details>
+
+      <details>
+        <summary>Rewards</summary>
+        <div id="rewardsList"></div>
+        <button class="btn btn-lav" onclick="copyCheckinSummary()" style="margin-top:10px;">Copy Check-In Summary</button>
+      </details>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('today', this)"><span class="ico">✓</span>Today</button>
+    <button class="nav-btn" onclick="switchTab('week', this)"><span class="ico">▦</span>This Week</button>
+  </nav>
+</div>
+
+<div class="toast" id="toast">Saved!</div>
+
+<div class="modal-overlay" id="rewardModal">
+  <div class="modal-card">
+    <div class="modal-emoji">🎉</div>
+    <div class="modal-title">Reward Unlocked!</div>
+    <div class="modal-reward" id="rewardModalTitle">New Pilates Socks</div>
+    <div class="modal-sub" id="rewardModalSub">You hit your goal for this milestone.</div>
+    <button class="btn btn-teal" onclick="closeRewardModal()">Claim It</button>
+  </div>
+</div>
+
+<script>
+  const START_DATE = new Date('2027-01-01T00:00:00');
+  const END_DATE = new Date('2027-03-31T00:00:00');
+  const STORAGE_KEY = 'quest90_v3_clean';
+
+  const WEEKLY_FOCUS = [
+    { wk: 1, title: 'Dry Jan Reset', desc: 'Sparkling water or tea after Arizona. No sugary mocktails.' },
+    { wk: 2, title: 'Steady Lift Tempo', desc: 'Take 2 seconds on the way down during Thursday’s lift.' },
+    { wk: 3, title: 'San Anselmo Weekend', desc: 'Swap studio classes for trail runs, casual walks, and tea.' },
+    { wk: 4, title: 'Easy Work Lunches', desc: 'Stick to grab-and-go lunches on office days.' },
+    { wk: 5, title: 'Protein Breakfasts', desc: 'Start office mornings with eggs or high-protein oatmeal.' },
+    { wk: 6, title: 'Nudge Your Lift', desc: 'Add 1–2 reps or a tiny bit more weight on Thursday.' },
+    { wk: 7, title: 'Walk Somewhere New', desc: 'Try a different neighborhood loop or trail this week.' },
+    { wk: 8, title: 'Add Something Crunchy', desc: 'Toss kimchi, kraut, or pickled veggies on one meal a day.' },
+    { wk: 9, title: 'Quick Core / Grip', desc: 'Add 5 min of planks or carries after 2 workouts.' },
+    { wk: 10, title: 'Close the Kitchen', desc: 'Have tea or brush teeth after dinner—5 nights.' },
+    { wk: 11, title: 'Favorite Dinner', desc: 'Cook one veggie-forward meal you genuinely love.' },
+    { wk: 12, title: 'One More Lift Win', desc: 'Match or beat your best Thursday lift.' },
+    { wk: 13, title: 'Rescan & Celebrate', desc: 'Do your follow-up scan and plan your hiking weekend.' }
+  ];
+
+  const DEFAULT_WEEK_PLAN = {
+    1: { workout: 'Pilates', walk: false },
+    2: { workout: 'Rest', walk: false },
+    3: { workout: 'OTF', walk: true },
+    4: { workout: 'Heavy Lift', walk: false },
+    5: { workout: 'OTF', walk: true },
+    6: { workout: 'Pilates', walk: false },
+    0: { workout: 'Rest', walk: false }
+  };
+
+  const DEFAULT_REWARDS = [
+    { id: 'r1', title: 'New Pilates Socks', meta: 'Week 2 win (10 Days Hit)', targetDays: 10, unlocked: false, celebrated: false },
+    { id: 'r2', title: 'Book Restorative Yoga', meta: 'Week 4 win (22 Days Hit)', targetDays: 22, unlocked: false, celebrated: false },
+    { id: 'r3', title: 'New Pilates Socks', meta: 'Week 6 win (34 Days Hit)', targetDays: 34, unlocked: false, celebrated: false },
+    { id: 'r4', title: 'Book Restorative Yoga', meta: 'Week 8 win (46 Days Hit)', targetDays: 46, unlocked: false, celebrated: false },
+    { id: 'r5', title: 'Book Monthly Facial for 3 Months', meta: 'Day 60 Big Reward (51 Days Hit)', targetDays: 51, unlocked: false, celebrated: false },
+    { id: 'r6', title: 'Family Hiking Weekend', meta: 'Day 90 Grand Prize (76 Days Hit)', targetDays: 76, unlocked: false, celebrated: false }
+  ];
+
+  const WORKOUT_OPTIONS = ['OTF', 'Pilates', 'Heavy Lift', 'Rest'];
+
+  let state = loadState();
+  let currentDateStr = getInitialDateStr();
+  let viewWeekNum = getWeekNum(currentDateStr);
+
+  function getInitialDateStr() {
+    const today = new Date();
+    if (today >= START_DATE && today <= END_DATE) return toDateStr(today);
+    return '2027-01-01';
+  }
+
+  function toDateStr(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function loadState() {
+    let loaded = null;
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) loaded = JSON.parse(raw);
+    } catch (e) {}
+    if (!loaded) {
+      return {
+        days: {},
+        skipsUsed: { '2027-01': 0, '2027-02': 0, '2027-03': 0 },
+        wineSkippedWeeks: {},
+        scheduleOverrides: {},
+        followupScan: null,
+        biweekly: [],
+        rewards: DEFAULT_REWARDS
+      };
+    }
+    if (!loaded.scheduleOverrides) loaded.scheduleOverrides = {};
+    if (!loaded.rewards || !loaded.rewards.some(r => r.targetDays)) {
+      loaded.rewards = DEFAULT_REWARDS;
+    }
+    return loaded;
+  }
+
+  function saveState() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 1800);
+  }
+
+  function getDaysHitCount() {
+    return Object.values(state.days).filter(d => Object.values(d.checks || {}).filter(Boolean).length >= 2 || d.skip).length;
+  }
+
+  function checkAndCelebrateRewards() {
+    const daysHit = getDaysHitCount();
+    let newlyUnlocked = null;
+    state.rewards.forEach(r => {
+      if (daysHit >= r.targetDays && !r.unlocked) {
+        r.unlocked = true;
+        if (!r.celebrated && !newlyUnlocked) {
+          r.celebrated = true;
+          newlyUnlocked = r;
+        }
+      }
+    });
+    if (newlyUnlocked) {
+      saveState();
+      openRewardModal(newlyUnlocked);
+    }
+  }
+
+  function openRewardModal(reward) {
+    document.getElementById('rewardModalTitle').textContent = reward.title;
+    document.getElementById('rewardModalSub').textContent = `You hit ${reward.meta} — time to celebrate!`;
+    document.getElementById('rewardModal').classList.add('open');
+  }
+
+  function closeRewardModal() {
+    document.getElementById('rewardModal').classList.remove('open');
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelector('main').scrollTop = 0;
+    if (name === 'week') {
+      viewWeekNum = getWeekNum(currentDateStr);
+      renderWeekTab();
+    } else {
+      renderToday();
+    }
+  }
+
+  function getWeekNum(dateStr) {
+    const d = new Date(dateStr + 'T00:00:00');
+    const diff = Math.floor((d - START_DATE) / (1000 * 60 * 60 * 24));
+    return Math.max(1, Math.min(13, Math.floor(diff / 7) + 1));
+  }
+
+  function getWeekDates(wk) {
+    const dates = [];
+    const s = new Date(START_DATE);
+    s.setDate(s.getDate() + (wk - 1) * 7);
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(s);
+      d.setDate(e_date = d.getDate() + i);
+      if (d <= END_DATE) dates.push(d);
+    }
+    return dates;
+  }
+
+  function getWeekRangeText(wk) {
+    const dates = getWeekDates(wk);
+    const fmt = { month: 'short', day: 'numeric' };
+    return `${dates[0].toLocaleDateString('en-US', fmt)} – ${dates[dates.length - 1].toLocaleDateString('en-US', fmt)}`;
+  }
+
+  function getDayPlan(dateStr) {
+    if (state.scheduleOverrides[dateStr]) return state.scheduleOverrides[dateStr];
+    const dow = new Date(dateStr + 'T00:00:00').getDay();
+    return { ...DEFAULT_WEEK_PLAN[dow] };
+  }
+
+  function getDailyItems(dateStr) {
+    const plan = getDayPlan(dateStr);
+    const items = [];
+
+    if (plan.workout === 'Rest') {
+      items.push({ id: 'move30', label: '30 min movement', lav: true });
+    } else {
+      items.push({ id: 'workout', label: plan.workout, lav: false });
+    }
+
+    if (plan.walk) {
+      items.push({ id: 'walk20', label: '20 min walk', lav: true });
+    }
+
+    items.push({ id: 'rings', label: 'Close Apple Watch rings', lav: false });
+    items.push({ id: 'drinks', label: 'No Drinks', lav: false });
+    return items;
+  }
+
+  function ensureDay(dateStr) {
+    if (!state.days[dateStr]) state.days[dateStr] = { checks: {}, skip: false };
+    return state.days[dateStr];
+  }
+
+  function shiftDay(delta) {
+    const d = new Date(currentDateStr + 'T00:00:00');
+    d.setDate(d.getDate() + delta);
+    if (d < START_DATE || d > END_DATE) return;
+    currentDateStr = toDateStr(d);
+    renderToday();
+  }
+
+  function shiftWeekView(delta) {
+    viewWeekNum = Math.max(1, Math.min(13, viewWeekNum + delta));
+    renderWeekTab();
+  }
+
+  function toggleDailyCheck(id) {
+    const day = ensureDay(currentDateStr);
+    day.checks[id] = !day.checks[id];
+    saveState();
+    renderToday();
+    checkAndCelebrateRewards();
+  }
+
+  function useSkipDay() {
+    const day = ensureDay(currentDateStr);
+    if (day.skip) {
+      showToast('Skip Day already used today');
+      return;
+    }
+    const ym = currentDateStr.slice(0, 7);
+    const used = state.skipsUsed[ym] || 0;
+    if (used >= 2) {
+      showToast('No Skip Days left this month');
+      return;
+    }
+    state.skipsUsed[ym] = used + 1;
+    day.skip = true;
+    saveState();
+    renderToday();
+    checkAndCelebrateRewards();
+    showToast('Skip Day used');
+  }
+
+  function toggleSkipWineWeek(wk) {
+    state.wineSkippedWeeks[wk] = !state.wineSkippedWeeks[wk];
+    saveState();
+    renderToday();
+  }
+
+  function renderToday() {
+    const d = new Date(currentDateStr + 'T00:00:00');
+    document.getElementById('dateLabel').textContent = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+
+    const wk = getWeekNum(currentDateStr);
+    const focus = WEEKLY_FOCUS[wk - 1];
+    document.getElementById('weekRangeLabel').textContent = `Week ${wk} of 13 · ${getWeekRangeText(wk)}`;
+    document.getElementById('focusWeekBadge').textContent = `Wk ${wk}`;
+    document.getElementById('weeklyFocusName').textContent = focus.title;
+    document.getElementById('weeklyFocusDesc').textContent = focus.desc;
+
+    const day = ensureDay(currentDateStr);
+    const items = getDailyItems(currentDateStr);
+    document.getElementById('checklistTitle').textContent = day.skip ? 'Today (Skip Day)' : 'Today';
+
+    document.getElementById('dailyChecklist').innerHTML = items.map(a => {
+      const checked = !!day.checks[a.id];
+      return `
+        <div class="check-item ${checked ? 'checked' : ''}" onclick="toggleDailyCheck('${a.id}')">
+          <div class="checkbox ${a.lav ? 'lav' : ''}">${checked ? '✓' : ''}</div>
+          <div class="check-label">${a.label}</div>
+        </div>
+      `;
+    }).join('');
+
+    const doneCount = items.filter(a => day.checks[a.id]).length;
+    document.getElementById('dayProgressText').textContent = `${doneCount} / ${items.length} done`;
+    document.getElementById('dayProgressBar').style.width = `${Math.round((doneCount / items.length) * 100)}%`;
+
+    const ym = currentDateStr.slice(0, 7);
+    const left = Math.max(0, 2 - (state.skipsUsed[ym] || 0));
+    document.getElementById('passBadge').textContent = `Skip Days: ${left} left`;
+    document.getElementById('skipDayBtn').textContent = day.skip ? 'Skip Day Used' : 'Use Skip Day';
+
+    const isDryJan = currentDateStr.startsWith('2027-01');
+    document.getElementById('drinksBadge').textContent = isDryJan ? 'Dry January' : '1 Wine Day OK';
+    const dContent = document.getElementById('drinksContent');
+    if (isDryJan) {
+      dContent.innerHTML = 'Keep it simple: <strong>sparkling water or tea</strong>.';
+    } else {
+      const skipped = !!state.wineSkippedWeeks[wk];
+      dContent.innerHTML = `
+        One planned wine day this week—or skip it for a bonus win.
+        <button class="btn ${skipped ? 'btn-teal' : ''}" onclick="toggleSkipWineWeek(${wk})">
+          ${skipped ? '✓ No Wine This Week' : 'Mark: No Wine This Week'}
+        </button>
+      `;
+    }
+
+    const daysHit = getDaysHitCount();
+    const nextR = state.rewards.find(r => !r.unlocked) || state.rewards[state.rewards.length - 1];
+    if (nextR.unlocked) {
+      document.getElementById('nextRewardBadge').textContent = 'All Unlocked!';
+      document.getElementById('nextRewardTitle').textContent = nextR.title;
+      document.getElementById('nextRewardSub').textContent = 'Every milestone reward reached—enjoy the trip!';
+      document.getElementById('nextRewardBar').style.width = '100%';
+    } else {
+      const pct = Math.min(100, Math.round((daysHit / nextR.targetDays) * 100));
+      document.getElementById('nextRewardBadge').textContent = `${daysHit} / ${nextR.targetDays} days`;
+      document.getElementById('nextRewardTitle').textContent = nextR.title;
+      document.getElementById('nextRewardSub').textContent = nextR.meta;
+      document.getElementById('nextRewardBar').style.width = `${pct}%`;
+    }
+  }
+
+  function renderWeekTab() {
+    const daysHit = getDaysHitCount();
+    document.getElementById('daysHitBadge').textContent = `Days Hit: ${daysHit}`;
+    document.getElementById('weekViewLabel').textContent = `Week ${viewWeekNum} · ${getWeekRangeText(viewWeekNum)}`;
+
+    const weekDates = getWeekDates(viewWeekNum);
+
+    document.getElementById('weekStrip').innerHTML = weekDates.map(d => {
+      const ds = toDateStr(d);
+      const plan = getDayPlan(ds);
+      const dayLabel = d.toLocaleDateString('en-US', { weekday: 'short' });
+      const shortType = plan.workout === 'Heavy Lift' ? 'Lift' : plan.workout;
+      return `
+        <div class="day-pill ${plan.workout === 'Rest' ? 'is-rest' : 'is-workout'} ${ds === currentDateStr ? 'is-today' : ''}" onclick="jumpToDay('${ds}')">
+          <div class="d-name">${dayLabel}</div>
+          <div class="d-tag">${shortType}</div>
+          ${plan.walk ? '<div class="d-walk">+20m</div>' : ''}
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('weeklySplitList').innerHTML = weekDates.map(d => {
+      const ds = toDateStr(d);
+      const plan = getDayPlan(ds);
+      const label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      return `
+        <div class="sched-row">
+          <div class="sched-row-top">
+            <strong>${label}</strong>
+            <span style="font-size:11px; color:var(--muted);">${plan.workout === 'Rest' ? '30 min movement' : plan.workout}${plan.walk ? ' · 20 min walk' : ''}</span>
+          </div>
+          <div class="pill-row">
+            ${WORKOUT_OPTIONS.map(opt => `
+              <span class="pill ${plan.workout === opt ? 'selected' : ''}" onclick="setDateWorkout('${ds}', '${opt}')">${opt}</span>
+            `).join('')}
+            <span class="pill ${plan.walk ? 'walk-selected' : ''}" onclick="toggleDateWalk('${ds}')">+20 min walk</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    if (!document.getElementById('bwDate').value) document.getElementById('bwDate').value = currentDateStr;
+    document.getElementById('bwHistory').innerHTML = state.biweekly.length ? state.biweekly.slice().reverse().map(b => `
+      <div style="padding:8px 10px; background:var(--card-soft); border-radius:10px; margin-bottom:6px;">
+        <strong>${b.date}</strong> · Waist: <span style="color:var(--teal); font-weight:600;">${b.waist}"</span>
+        ${b.pants ? `<div style="color:var(--muted); margin-top:2px;">${b.pants}</div>` : ''}
+      </div>
+    `).join('') : '<div style="color:var(--muted);">No checks saved yet.</div>';
+
+    if (state.followupScan) {
+      const s = state.followupScan;
+      document.getElementById('scanBf').value = s.bf || '';
+      document.getElementById('scanWaist').value = s.waist || '';
+      document.getElementById('scanLean').value = s.lean || '';
+      document.getElementById('scanFat').value = s.fat || '';
+      const dBf = s.bf ? (s.bf - 30.3).toFixed(1) : '--';
+      const dLean = s.lean ? (s.lean - 106.7).toFixed(1) : '--';
+      const dFat = s.fat ? (s.fat - 46.3).toFixed(1) : '--';
+      document.getElementById('scanDelta').innerHTML = `<strong>Change vs. Nov 9:</strong> BF ${dBf}% · Lean ${dLean > 0 ? '+' : ''}${dLean} lb · Fat ${dFat} lb`;
+    }
+
+    document.getElementById('rewardsList').innerHTML = state.rewards.map((r, i) => `
+      <div class="reward-tier ${r.unlocked ? 'unlocked' : ''}" onclick="toggleReward(${i})">
+        <div>
+          <div style="font-size:14px; font-weight:700;">${r.title}</div>
+          <div style="font-size:11px; color:var(--muted);">${r.meta}</div>
+        </div>
+        <div class="checkbox" style="${r.unlocked ? 'background:var(--teal); border-color:var(--teal);' : ''}">${r.unlocked ? '✓' : ''}</div>
+      </div>
+    `).join('');
+  }
+
+  function jumpToDay(ds) {
+    currentDateStr = ds;
+    const todayBtn = document.querySelectorAll('.nav-btn')[0];
+    switchTab('today', todayBtn);
+  }
+
+  function setDateWorkout(ds, workout) {
+    const plan = getDayPlan(ds);
+    state.scheduleOverrides[ds] = { ...plan, workout };
+    saveState();
+    renderWeekTab();
+    renderToday();
+  }
+
+  function toggleDateWalk(ds) {
+    const plan = getDayPlan(ds);
+    state.scheduleOverrides[ds] = { ...plan, walk: !plan.walk };
+    saveState();
+    renderWeekTab();
+    renderToday();
+  }
+
+  function saveBiweekly() {
+    const date = document.getElementById('bwDate').value || currentDateStr;
+    const waist = document.getElementById('bwWaist').value;
+    const pants = document.getElementById('bwPants').value.trim();
+    if (!waist) return showToast('Add waist number');
+    state.biweekly.push({ date, waist, pants });
+    saveState();
+    document.getElementById('bwPants').value = '';
+    renderWeekTab();
+    showToast('Check saved!');
+  }
+
+  function saveFollowupScan() {
+    state.followupScan = {
+      bf: parseFloat(document.getElementById('scanBf').value) || null,
+      waist: parseFloat(document.getElementById('scanWaist').value) || null,
+      lean: parseFloat(document.getElementById('scanLean').value) || null,
+      fat: parseFloat(document.getElementById('scanFat').value) || null
+    };
+    saveState();
+    renderWeekTab();
+    showToast('Scan saved!');
+  }
+
+  function toggleReward(i) {
+    state.rewards[i].unlocked = !state.rewards[i].unlocked;
+    if (state.rewards[i].unlocked) {
+      state.rewards[i].celebrated = true;
+      openRewardModal(state.rewards[i]);
+    }
+    saveState();
+    renderWeekTab();
+    renderToday();
+  }
+
+  function copyCheckinSummary() {
+    const daysHit = getDaysHitCount();
+    const lastBw = state.biweekly.length ? state.biweekly[state.biweekly.length - 1] : null;
+    const unlockedCount = state.rewards.filter(r => r.unlocked).length;
+    const summary = `90-Day Quest Check-In (${currentDateStr})\n- Days Hit: ${daysHit}\n- Rewards Unlocked: ${unlockedCount} / ${state.rewards.length}\n- Latest Waist: ${lastBw ? lastBw.waist + '"' : 'Not yet'}`;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(summary).then(() => showToast('Copied!'));
+    } else {
+      prompt('Copy this:', summary);
+    }
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '90-day-quest-backup.json';
+    a.click();
+    showToast('Backup downloaded!');
+  }
+
+  renderToday();
+</script>
+</body>
+</html>
